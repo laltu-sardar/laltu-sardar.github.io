@@ -1,0 +1,247 @@
+/* ============================================================
+   DSC 314 Data Structures — Theme 1: Technical Red & Grey (MIT-inspired)
+   File: docs/27_ds/themes/27_ds_mit.css
+   Flat, square, engineering look: bright red with neutral greys.
+   Drop-in alternative to 27_ds.css: same selectors, same HTML.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg:          #f4f4f4;
+  --surface:     #ffffff;
+  --border:      #dcdcdc;
+  --primary:     #a31f34;
+  --primary-dk:  #1f1f1f;
+  --accent:      #8a8b8c;
+  --accent-lt:   #f2f2f2;
+  --text:        #222222;
+  --text-muted:  #555555;
+  --link:        #a31f34;
+  --link-hover:  #1f1f1f;
+  --row-alt:     #f7f7f7;
+  --row-hover:   #fbeef0;
+  --radius:      2px;
+  --font-head:   'Inter', Arial, sans-serif;
+  --font-body:   'Inter', Arial, sans-serif;
+  --font-mono:   'IBM Plex Mono', 'Courier New', monospace;
+  --sec-color:   var(--primary);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  padding-top: 58px;
+  line-height: 1.7;
+  background: #f4f4f4;
+}
+.row[id], [id="education"] { scroll-margin-top: 78px; }
+
+/* ── Navigation ── */
+.myNav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: #1f1f1f;
+  box-shadow: none;
+}
+.myNav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: #a31f34;
+}
+.myNav ul {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.25rem; padding: 0.55rem 1rem 0.7rem; margin: 0;
+}
+.myNav ul li { display: inline; }
+.myNav ul li a {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: #ffffff; text-decoration: none;
+  padding: 0.38rem 0.9rem; border-radius: 2px; border: 1px solid transparent;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.myNav ul li a:hover { background: #a31f34; border-color: #a31f34; color: #ffffff; }
+.myNav ul li:first-child a { background:#a31f34; color:#fff; }
+.myNav ul li:last-child a  { border-color:#8a8b8c; }
+body .myNav ul li a.nav-active { background:#ffffff !important; color:#a31f34 !important; }
+
+/* ── Main container ── */
+#education { background: transparent !important; }
+.container.content-lg {
+  position: relative; max-width: 1060px; margin: 2rem auto;
+  padding: 2.5rem 2.5rem 3rem;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  overflow: hidden;
+  animation: fadeIn 0.5s ease both;
+}
+.container.content-lg::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0;
+  background: none;
+}
+
+/* ── Course hero ── */
+.course-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  text-align: left;
+  padding: 2.2rem 1.8rem 1.8rem; margin: 0.5rem 0 1rem;
+  border-radius: 0;
+  background: #1f1f1f;
+  border-left: 10px solid #a31f34;
+}
+.course-hero::before { content: none; }
+.course-hero::after  { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 34%; z-index: -1; background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 18px, transparent 18px 30px); }
+.course-hero h2::before {
+  content: ""; display: block; width: 72px; height: 4px; border-radius: 2px;
+  margin: 0 0 1rem; background: #a31f34;
+}
+.course-hero h2 { color: #ffffff !important; text-align: left; }
+.course-hero h4 { color: #d0d0d0 !important; text-align: left; margin-bottom: 0; }
+
+/* ── Headings ── */
+h2 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  color: var(--primary-dk) !important; text-align: center;
+  letter-spacing: -0.02em; margin-bottom: 0.35rem;
+}
+h4 {
+  font-family: var(--font-body); font-weight: 400; font-size: 0.95rem;
+  color: var(--text-muted) !important; text-align: center; margin-bottom: 1rem;
+}
+
+/* ── Section accents ── */
+.container.content-lg > .row:nth-of-type(2) { --sec-color: #a31f34; }  /* Information   */
+.container.content-lg > .row:nth-of-type(3) { --sec-color: #d14b2a; }  /* Announcements */
+.container.content-lg > .row:nth-of-type(4) { --sec-color: #2f6690; }  /* Mid-sem       */
+.container.content-lg > .row:nth-of-type(5) { --sec-color: #5b5b5b; }  /* End-sem       */
+.container.content-lg > .row:nth-of-type(6) { --sec-color: #c28a00; }  /* Assignments   */
+.container.content-lg > .row:nth-of-type(7) { --sec-color: #2e7d4f; }  /* References    */
+
+#contentContainer h4 {
+  font-family: var(--font-head); font-weight: 800; font-size: 1.22rem;
+  color: var(--primary-dk) !important; text-align: left;
+  margin-bottom: 0.7rem;
+  border-bottom: 2px solid #e2e2e2; padding: 0 0 0.35rem; position: relative; box-shadow: inset 0 -2px 0 0 transparent; border-left: 0; background: linear-gradient(var(--sec-color), var(--sec-color)) left bottom / 56px 2px no-repeat;
+}
+#contentContainer h3 {
+  font-family: var(--font-body); font-weight: 600; font-size: 1rem;
+  color: var(--primary-dk) !important; margin: 1.2rem 0 0.5rem;
+}
+
+hr { border: none !important; height: 1px; background: #dcdcdc !important; margin: 1.2rem 0; }
+
+/* ── Body text ── */
+#contentContainer p, #contentContainer td, #contentContainer li {
+  color: var(--text) !important; font-size: 0.92rem;
+}
+#contentContainer strong { color: #a31f34 !important; }
+#contentContainer td strong, #contentContainer td b { color: var(--text) !important; }
+
+/* ── Links ── */
+.table a, #contentContainer a {
+  color: var(--link) !important; text-decoration: none; font-weight: 600;
+  transition: color 0.15s;
+}
+.table a:hover, #contentContainer a:hover { color: var(--link-hover) !important; text-decoration: underline; }
+
+/* ── Tables ── */
+.table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: 0.88rem; margin-bottom: 1.4rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: none;
+}
+.table thead tr { background: #1f1f1f !important; }
+.table thead th {
+  color: #ffffff !important; font-family: var(--font-body);
+  font-weight: 600; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.7rem 0.85rem; border: none; text-align: left;
+  
+}
+.table tbody td, .table tbody th { border-bottom: 1px solid #e6e6e6; }
+.table tbody tr:last-child td, .table tbody tr:last-child th { border-bottom: 0; }
+.table tbody tr { transition: background 0.12s; }
+.table tbody tr:nth-child(even) { background-color: var(--row-alt) !important; }
+.table tbody tr:nth-child(odd)  { background-color: var(--surface) !important; }
+.table tbody tr:hover           { background-color: var(--row-hover) !important; }
+.table tbody td, .table tbody th {
+  color: var(--text) !important; padding: 0.62rem 0.85rem; vertical-align: middle;
+}
+.table td:only-child { border-left: 4px solid var(--sec-color); }
+.table tbody tr th[scope="row"] {
+  color: var(--primary) !important; font-family: var(--font-mono);
+  font-weight: 600; font-size: 0.82rem; text-align: left;
+}
+.table tbody tr.unit-row, .table tbody tr.unit-row:hover {
+  background: color-mix(in srgb, var(--sec-color) 9%, white) !important;
+}
+.table tbody tr.unit-row td {
+  color: var(--primary-dk) !important; font-weight: 700; font-size: 0.8rem;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  border-left: 4px solid var(--sec-color);
+}
+.table tbody tr.total-row, .table tbody tr.total-row:hover { background: var(--accent-lt) !important; }
+.table tbody tr.total-row td, .table tbody tr.total-row th {
+  color: var(--primary-dk) !important; font-weight: 700; border-top: 2px solid var(--accent);
+}
+
+code {
+  display: block; background: var(--row-alt); border-left: 4px solid var(--primary);
+  padding: 0.7rem 1rem; border-radius: 6px; color: var(--text) !important;
+  font-family: var(--font-mono); font-size: 0.8rem; margin: 0.6rem 0;
+}
+
+ol, ul { padding-left: 1.4rem; color: var(--text); }
+ol li, ul li { margin-bottom: 0.35rem; }
+ol li::marker, ul li::marker { color: var(--primary); font-weight: 700; }
+ol li:nth-child(even)::marker, ul li:nth-child(even)::marker { color: var(--accent); }
+
+img[alt="iiser-tvm-logo"] { height: 60px; border-radius: 4px; }
+
+/* ── Footer ── */
+footer { position: relative; background: #1f1f1f !important; margin-top: 3rem; }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #a31f34; }
+footer .content { background: transparent !important; padding: 1.6rem 1rem; }
+footer h4 { font-size: 0.88rem; color: #cfcfcf !important; text-align: center !important; margin: 0; }
+footer h4 a { color: #ff8a9b !important; font-weight: 600; text-decoration: none; }
+footer h4 a:hover { color: #ffffff !important; }
+
+/* ── Back to top ── */
+.js-back-to-top {
+  background: var(--primary) !important; color: #ffffff !important;
+  border-radius: 2px; padding: 0.45rem 1rem;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em;
+  text-decoration: none; position: fixed; bottom: 22px; right: 22px; z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.20); transition: background 0.2s;
+}
+.js-back-to-top:hover { background: var(--primary-dk) !important; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media print {
+  body { background: #fff; padding-top: 0; }
+  .myNav, .js-back-to-top { display: none; }
+  .container.content-lg { box-shadow: none; border: 0 !important; margin: 0; padding: 0; }
+  .course-hero, .table thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .table tbody tr { opacity: 1 !important; transform: none !important; }
+}
+
+@media (max-width: 768px) {
+  .myNav ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0.5rem 0.6rem 0.65rem; }
+  .myNav ul::-webkit-scrollbar { display: none; }
+  .myNav ul li { flex: 0 0 auto; }
+  .myNav ul li a { font-size: 0.7rem; padding: 0.3rem 0.7rem; white-space: nowrap; }
+  .container.content-lg { padding: 1.2rem 1rem 1.6rem; margin: 0.8rem; }
+  .course-hero { padding: 1.6rem 1rem 1.3rem; }
+  .table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.8rem; }
+  #contentContainer h4 { font-size: 1.05rem; }
+}
